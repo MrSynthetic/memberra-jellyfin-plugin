@@ -8,20 +8,20 @@
     "category": "General",
     "versions": [
       {
-        "version": "1.6.1.1",
-        "changelog": "Adds Jellyfin 12 support (separate build for Jellyfin 12.x; Jellyfin 10.11.x keeps its own build). No functional changes from 1.6.0: customer provisioning, access control, password self-service, health and playback telemetry, durable event delivery, audited viewer controls and the read-only library browser.",
+        "version": "1.6.2.1",
+        "changelog": "Reports each playback's client address (Jellyfin's RemoteEndPoint) so Memberra can show approximate, city-level playback locations on the operator's global playback map. Memberra applies the operator's IP privacy settings (mask IPs, masked /24 or no IPs) before storing anything. Includes Jellyfin 12 support from 1.6.1.",
         "targetAbi": "12.0.0.0",
-        "sourceUrl": "https://github.com/MrSynthetic/memberra-jellyfin-plugin/releases/download/v1.6.1/Memberra-Jellyfin-1.6.1-12.zip",
-        "checksum": "184789482b07483b730a34b2ef637b3a",
-        "timestamp": "2026-11-18T20:30:00Z"
+        "sourceUrl": "https://github.com/MrSynthetic/memberra-jellyfin-plugin/releases/download/v1.6.2/Memberra-Jellyfin-1.6.2-12.zip",
+        "checksum": "8f85cfac3ca3991cebbd97db9e4bd8a1",
+        "timestamp": "2026-12-10T05:00:00Z"
       },
       {
-        "version": "1.6.1.0",
-        "changelog": "Adds Jellyfin 12 support (separate build for Jellyfin 12.x; Jellyfin 10.11.x keeps its own build). No functional changes from 1.6.0: customer provisioning, access control, password self-service, health and playback telemetry, durable event delivery, audited viewer controls and the read-only library browser.",
+        "version": "1.6.2.0",
+        "changelog": "Reports each playback's client address (Jellyfin's RemoteEndPoint) so Memberra can show approximate, city-level playback locations on the operator's global playback map. Memberra applies the operator's IP privacy settings (mask IPs, masked /24 or no IPs) before storing anything. Includes Jellyfin 12 support from 1.6.1.",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/MrSynthetic/memberra-jellyfin-plugin/releases/download/v1.6.1/Memberra-Jellyfin-1.6.1-10.11.zip",
-        "checksum": "807b972e67a60988bf49c381f2a280f8",
-        "timestamp": "2026-11-18T20:30:00Z"
+        "sourceUrl": "https://github.com/MrSynthetic/memberra-jellyfin-plugin/releases/download/v1.6.2/Memberra-Jellyfin-1.6.2-10.11.zip",
+        "checksum": "c1aa9b84ee61d73343af4d9bac9f5df2",
+        "timestamp": "2026-12-10T05:00:00Z"
       }
     ],
     "imageUrl": "https://raw.githubusercontent.com/MrSynthetic/memberra-jellyfin-plugin/main/artwork/memberra-plugin-icon.png"
