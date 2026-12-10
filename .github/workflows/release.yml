@@ -32,4 +32,4 @@ jobs:
           gh release create "$tag" "${archives[@]}" \
             --target "$GITHUB_SHA" \
             --title "Memberra for Jellyfin ${version}" \
-            --notes "Adds Jellyfin 12 support. Two builds from the same source: Memberra-Jellyfin-${version}-10.11.zip for Jellyfin 10.11.x and Memberra-Jellyfin-${version}-12.zip for Jellyfin 12.x. Jellyfin installs the right one automatically from the plugin repository."
+            --notes "See the plugin manifest changelog for what changed in ${version}. Two builds from the same source: Memberra-Jellyfin-${version}-10.11.zip for Jellyfin 10.11.x and Memberra-Jellyfin-${version}-12.zip for Jellyfin 12.x. Jellyfin installs the right one automatically from the plugin repository."
