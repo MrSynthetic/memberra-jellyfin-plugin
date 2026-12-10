@@ -56,6 +56,10 @@ public sealed class PlaybackStartConsumer(MemberraClient client) : IEventConsume
                 e.DeviceId,
                 e.DeviceName,
                 e.ClientName,
+                // Client address as Jellyfin sees it (may include a port). Memberra
+                // applies the operator's IP privacy settings before storing it and
+                // uses it only for approximate (city-level) playback locations.
+                RemoteEndPoint = e.Session?.RemoteEndPoint,
                 e.IsPaused,
                 PositionTicks = e.PlaybackPositionTicks ?? 0,
                 DurationTicks = e.Item.RunTimeTicks ?? 0,
