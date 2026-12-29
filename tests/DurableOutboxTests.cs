@@ -30,6 +30,26 @@ public sealed class DurableOutboxTests : IDisposable
     }
 
     [Fact]
+    public async Task EventWithTheLargestAllowedPosterFitsInTheQueue()
+    {
+        var outbox = Create();
+        var eventId = Guid.NewGuid();
+        // Worst case for the other fields: long titles that JSON escapes to six bytes each.
+        var text = new string('é', 512);
+        await outbox.EnqueueAsync(eventId, new
+        {
+            EventId = eventId,
+            ItemName = text,
+            SeriesTitle = text,
+            Username = text,
+            DeviceId = text,
+            PosterBase64 = Convert.ToBase64String(new byte[DurableOutbox.MaximumPosterBytes])
+        }, CancellationToken.None);
+
+        Assert.Equal(1, outbox.Count);
+    }
+
+    [Fact]
     public async Task EventsAreReadInCreationOrder()
     {
         var outbox = Create();
