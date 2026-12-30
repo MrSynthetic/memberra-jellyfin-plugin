@@ -22,7 +22,13 @@ public sealed record OutboxItem(Guid EventId, DateTimeOffset CreatedAt, string P
 public sealed class DurableOutbox
 {
     private const int MaximumItems = 100_000;
-    private const long MaximumPayloadBytes = 256 * 1024;
+    internal const long MaximumPayloadBytes = 256 * 1024;
+    /// <summary>
+    /// Largest poster an event may carry. Base64 adds a third, and the rest of
+    /// the event needs room too; a bigger poster is left out so that the event
+    /// itself is never refused by the queue.
+    /// </summary>
+    internal const long MaximumPosterBytes = 176 * 1024;
     private readonly string _path;
     private readonly string _quarantinePath;
     private readonly ILogger<DurableOutbox> _log;

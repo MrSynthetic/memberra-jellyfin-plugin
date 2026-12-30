@@ -30,7 +30,7 @@ public sealed class PlaybackStartConsumer(MemberraClient client) : IEventConsume
                     if (!string.IsNullOrWhiteSpace(path))
                     {
                         var info = new FileInfo(path);
-                        if (info.Exists && info.Length > 0 && info.Length <= 524288)
+                        if (info.Exists && info.Length > 0 && info.Length <= DurableOutbox.MaximumPosterBytes)
                         {
                             posterBase64 = Convert.ToBase64String(await File.ReadAllBytesAsync(path).ConfigureAwait(false));
                             posterContentType = info.Extension.ToLowerInvariant() switch { ".jpg" or ".jpeg" => "image/jpeg", ".png" => "image/png", ".webp" => "image/webp", _ => null };
